@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nongnooch AI Explorer</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="header">
+      <h1>🌿 Nongnooch Smart Garden</h1>
+      <p>ระบบนำชมสวนอัจฉริยะ (กล้องสด / อัปโหลดรูป)</p>
+    </div>
+
+    <div class="container">
+      <div class="card">
+        <div class="button-group">
+          <button class="btn btn-start" id="start-btn" onclick="initWebcam()">
+            เริ่มกล้องสแกน
+          </button>
+          <button
+            class="btn btn-upload"
+            onclick="document.getElementById('file-input').click()"
+          >
+            อัปโหลดรูปภาพ
+          </button>
+          <button
+            class="btn"
+            style="background-color: #666"
+            onclick="resetAll()"
+          >
+            ปิดกล้อง/รีเซ็ต
+          </button>
+
+          <input
+            type="file"
+            id="file-input"
+            style="display: none"
+            accept="image/*"
+            onchange="handleImageUpload(event)"
+          />
+        </div>
+
+        <div id="webcam-container"></div>
+        <div id="image-preview-container">
+          <img id="image-preview" src="" />
+        </div>
+
+        <div id="result-box">
+          <div class="label-text" id="label-name">รอการประมวลผล...</div>
+          <div id="location-info" class="location-text"></div>
+          <img id="zone-map" class="zone-image" src="" />
+          <div class="confidence-bar"><div id="fill"></div></div>
+          <small id="confidence-val">ความแม่นยำ: 0%</small>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.3.1/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8/dist/teachablemachine-image.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
